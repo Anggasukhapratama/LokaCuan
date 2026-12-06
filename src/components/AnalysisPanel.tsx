@@ -9,6 +9,7 @@ import {
   ChevronDown,
   ChevronUp,
   Download,
+  ExternalLink,
   GitCompare,
   GraduationCap,
   Loader2,
@@ -21,7 +22,7 @@ import {
 } from "lucide-react";
 import BEPCalculator, { computeBEP } from "@/components/BEPCalculator";
 import { CATEGORY_MAP } from "@/lib/business-categories";
-import { formatDistance } from "@/lib/geo";
+import { buildGoogleMapsSearchUrl, formatDistance } from "@/lib/geo";
 import { exportAnalysisPDF } from "@/lib/pdf-export";
 import { LocationAnalysis, POICategory } from "@/types/lokacuan";
 
@@ -430,6 +431,28 @@ export default function AnalysisPanel({
 
         {activeTab === "nearby" && (
           <div className="space-y-3">
+            {/* 1-Click Real-time Google Maps Competitor Verification Banner */}
+            <a
+              href={buildGoogleMapsSearchUrl(
+                analysis.lat,
+                analysis.lng,
+                analysis.categoryId
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50/70 hover:bg-sky-100/70 px-3 py-2.5 transition"
+            >
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-sky-900">
+                  Cek Saingan Asli di Google Maps
+                </div>
+                <div className="text-[10px] text-sky-700 leading-snug">
+                  Lihat semua UMKM {category.shortName} kecil di sekitar pin ini secara langsung
+                </div>
+              </div>
+              <ExternalLink className="w-4 h-4 text-sky-600 shrink-0" />
+            </a>
+
             <div className="flex items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1">
                 {(

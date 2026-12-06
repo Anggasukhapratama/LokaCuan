@@ -166,11 +166,13 @@ export function exportAnalysisPDF(
       p.name,
       p.subcategory,
       formatDistance(p.distance),
-      p.source === "osm"
-        ? "OpenStreetMap"
-        : p.source === "local_seed"
-          ? "Database Lokal"
-          : "Input Manual",
+      p.source === "google_places"
+        ? "Google Maps"
+        : p.source === "osm"
+          ? "OpenStreetMap"
+          : p.source === "local_seed"
+            ? "Database Lokal"
+            : "Input Manual",
     ]),
     styles: { fontSize: 8.5, cellPadding: 2.4 },
     headStyles: { fillColor: [51, 65, 85], textColor: [255, 255, 255] },

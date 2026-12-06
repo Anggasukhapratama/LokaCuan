@@ -3,6 +3,7 @@ import { generateAIInsight } from "@/lib/ai-insight";
 import { CATEGORY_MAP } from "@/lib/business-categories";
 import { getCached, setCached } from "@/lib/cache";
 import { buildSpatialCacheKey, haversineDistance } from "@/lib/geo";
+import { fetchGooglePlacesCompetitors } from "@/lib/google-places";
 import {
   fetchOverpassPOIs,
   getHybridLocalSeedPOIs,
@@ -98,6 +99,12 @@ export async function POST(req: NextRequest) {
     }
 
     const seedPois = getHybridLocalSeedPOIs(lat, lng, radius, categoryId);
+    const googleRes = await fetchGooglePlacesCompetitors(
+      lat,
+      lng,
+      radius,
+      categoryId
+    );
 
     const rawCustomPois = Array.isArray(body.customPois) ? body.customPois : [];
     const customPois: POIItem[] = rawCustomPois
@@ -133,7 +140,11 @@ export async function POST(req: NextRequest) {
       })
       .filter((x: POIItem | null): x is POIItem => x !== null);
 
-    const pois = mergeAndDeduplicatePOIs(seedPois, osmPois, customPois);
+    const pois = mergeAndDeduplicatePOIs(
+      seedPois,
+      [...googleRes.items, ...osmPois],
+      customPois
+    );
     const address = body.address
       ? String(body.address)
       : await reverseGeocode(lat, lng);
@@ -164,6 +175,7 @@ export async function POST(req: NextRequest) {
         osmCount: pois.filter((p) => p.source === "osm").length,
         localCount: pois.filter((p) => p.source === "local_seed").length,
         customCount: pois.filter((p) => p.source === "user_custom").length,
+        googleCount: pois.filter((p) => p.source === "google_places").length,
       },
     };
 

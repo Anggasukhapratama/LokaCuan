@@ -19,7 +19,7 @@ export interface POIItem {
   lat: number;
   lng: number;
   distance: number; // meters
-  source: "osm" | "local_seed" | "user_custom";
+  source: "osm" | "local_seed" | "user_custom" | "google_places";
   address?: string;
   competitorFor?: BusinessCategoryId[];
 }
@@ -107,6 +107,7 @@ export interface LocationAnalysis {
     osmCount: number;
     localCount: number;
     customCount: number;
+    googleCount?: number;
   };
 }
 

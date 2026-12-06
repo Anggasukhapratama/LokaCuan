@@ -43,3 +43,20 @@ export function formatRupiah(value: number): string {
     maximumFractionDigits: 0,
   }).format(value);
 }
+
+export const CATEGORY_GOOGLE_QUERY: Record<string, string> = {
+  coffee_shop: "coffee shop kafe kopi",
+  fotokopi: "fotokopi atk print percetakan",
+  kuliner: "warung makan rumah makan kuliner",
+  laundry: "laundry kiloan cuci pakaian",
+  barbershop: "barbershop pangkas rambut",
+};
+
+export function buildGoogleMapsSearchUrl(
+  lat: number,
+  lng: number,
+  categoryId: string
+): string {
+  const query = CATEGORY_GOOGLE_QUERY[categoryId] || "umkm";
+  return `https://www.google.com/maps/search/${encodeURIComponent(query)}/@${lat.toFixed(6)},${lng.toFixed(6)},16z`;
+}
