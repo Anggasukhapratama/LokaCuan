@@ -340,8 +340,9 @@ export default function LokaCuanApp() {
                 <div className="text-sm font-extrabold tracking-tight text-slate-900">
                   Loka<span className="text-emerald-600">Cuan</span>
                 </div>
-                <div className="text-[10px] font-medium text-slate-500">
-                  Cek Lokasi Usaha UMKM
+                <div className="text-[10px] font-semibold text-emerald-700 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
+                  Cakupan Aktif: Kota Tegal
                 </div>
               </div>
             </div>
@@ -616,9 +617,9 @@ export default function LokaCuanApp() {
 
       {/* SUBTLE BOTTOM-CENTER MAP HINT */}
       <div className="hidden md:flex fixed bottom-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-        <div className="px-3.5 py-1.5 rounded-full bg-white/88 backdrop-blur-md border border-slate-200/80 shadow-md text-[11px] font-semibold text-slate-600 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500" />
-          Klik titik mana saja di peta atau geser pin hijau untuk cek lokasi lain
+        <div className="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-emerald-200/90 shadow-md text-[11px] font-semibold text-slate-700 flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 border border-emerald-700" />
+          Area hijau = cakupan Kota Tegal • Klik peta atau geser pin untuk cek titik lain
         </div>
       </div>
 

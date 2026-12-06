@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import L from "leaflet";
+import tegalBoundary from "@/data/tegal-boundary.json";
 import { formatDistance } from "@/lib/geo";
 import { POICategory, POIItem } from "@/types/lokacuan";
 
@@ -112,7 +113,13 @@ export default function MapCanvas({
 
     const map = L.map(containerRef.current, {
       center: [lat, lng],
-      zoom: 16,
+      zoom: 14,
+      minZoom: 12,
+      maxBounds: [
+        [-6.95, 109.04],
+        [-6.81, 109.21],
+      ],
+      maxBoundsViscosity: 0.75,
       zoomControl: false,
     });
 
@@ -123,6 +130,35 @@ export default function MapCanvas({
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors",
       maxZoom: 19,
+    }).addTo(map);
+
+    // Soft dark mask outside Kota Tegal so active coverage area pops out clearly
+    const coords = (tegalBoundary as {
+      geometry: { coordinates: number[][][] };
+    }).geometry.coordinates[0];
+    const tegalLatLngs: [number, number][] = coords.map(([lon, la]) => [la, lon]);
+    const worldMask: [number, number][] = [
+      [-90, -180],
+      [-90, 180],
+      [90, 180],
+      [90, -180],
+    ];
+
+    L.polygon([worldMask, tegalLatLngs], {
+      interactive: false,
+      stroke: false,
+      fillColor: "#0f172a",
+      fillOpacity: 0.18,
+    }).addTo(map);
+
+    // Emerald green coverage highlight for Kota Tegal administrative boundary
+    L.polygon(tegalLatLngs, {
+      interactive: false,
+      color: "#059669",
+      weight: 2.5,
+      dashArray: "6 4",
+      fillColor: "#10b981",
+      fillOpacity: 0.13,
     }).addTo(map);
 
     const circle = L.circle([lat, lng], {
