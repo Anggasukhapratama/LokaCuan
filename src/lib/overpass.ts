@@ -1,12 +1,102 @@
 import { CATEGORY_MAP } from "@/lib/business-categories";
 import { haversineDistance } from "@/lib/geo";
 import { TEGAL_SEED_POIS } from "@/data/tegal-seed-pois";
+import tegalOsmSnapshot from "@/data/tegal-osm-snapshot.json";
 import { BusinessCategoryId, POICategory, POIItem } from "@/types/lokacuan";
 
 const OVERPASS_ENDPOINTS = [
+  "https://overpass.openstreetmap.fr/api/interpreter",
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
 ];
+
+// Bounding box of Kota Tegal snapshot
+const TEGAL_BBOX = {
+  minLat: -6.915,
+  maxLat: -6.835,
+  minLng: 109.075,
+  maxLng: 109.175,
+};
+
+export function isInsideTegalSnapshot(lat: number, lng: number): boolean {
+  return (
+    lat >= TEGAL_BBOX.minLat &&
+    lat <= TEGAL_BBOX.maxLat &&
+    lng >= TEGAL_BBOX.minLng &&
+    lng <= TEGAL_BBOX.maxLng
+  );
+}
+
+interface SnapshotItem {
+  id: string;
+  name: string;
+  category: POICategory;
+  subcategory: string;
+  lat: number;
+  lng: number;
+  address?: string;
+  competitorFor?: BusinessCategoryId[];
+}
+
+export function getTegalOsmSnapshotPOIs(
+  lat: number,
+  lng: number,
+  radius: number,
+  categoryId: BusinessCategoryId
+): POIItem[] {
+  const snapshotItems = (tegalOsmSnapshot.items || []) as SnapshotItem[];
+  const results: POIItem[] = [];
+
+  for (const item of snapshotItems) {
+    const distance = haversineDistance(lat, lng, item.lat, item.lng);
+    if (distance > radius) continue;
+
+    if (item.category === "competitor") {
+      // Only treat as competitor if it matches the selected business category;
+      // otherwise treat other commercial UMKM/cafes/restaurants as crowd_hub activity!
+      if (item.competitorFor && item.competitorFor.includes(categoryId)) {
+        results.push({
+          id: item.id,
+          name: item.name,
+          category: "competitor",
+          subcategory: item.subcategory,
+          lat: item.lat,
+          lng: item.lng,
+          distance,
+          source: "osm",
+          address: item.address,
+        });
+      } else {
+        results.push({
+          id: item.id,
+          name: item.name,
+          category: "crowd_hub",
+          subcategory: item.subcategory,
+          lat: item.lat,
+          lng: item.lng,
+          distance,
+          source: "osm",
+          address: item.address,
+        });
+      }
+      continue;
+    }
+
+    results.push({
+      id: item.id,
+      name: item.name,
+      category: item.category,
+      subcategory: item.subcategory,
+      lat: item.lat,
+      lng: item.lng,
+      distance,
+      source: "osm",
+      address: item.address,
+    });
+  }
+
+  return results;
+}
 
 interface OverpassElement {
   type: "node" | "way" | "relation";
@@ -43,23 +133,23 @@ function buildOverpassQuery(
     `;
   } else if (categoryId === "barbershop") {
     competitorFilter = `
-      nwr["shop"~"hairdresser|beauty"](around:${radius},${lat},${lng});
+      nwr["shop"~"hairdresser|beauty|barber"](around:${radius},${lat},${lng});
     `;
   }
 
   return `
-    [out:json][timeout:10];
+    [out:json][timeout:12];
     (
       nwr["amenity"~"school|college|university|kindergarten"](around:${radius},${lat},${lng});
-      nwr["amenity"~"bank|hospital|clinic|townhall|post_office|police|courthouse|public_building"](around:${radius},${lat},${lng});
+      nwr["amenity"~"bank|hospital|clinic|doctors|pharmacy|townhall|post_office|police|courthouse|public_building"](around:${radius},${lat},${lng});
       nwr["office"](around:${radius},${lat},${lng});
-      nwr["amenity"~"marketplace|bus_station|parking"](around:${radius},${lat},${lng});
-      nwr["shop"~"mall|supermarket|department_store"](around:${radius},${lat},${lng});
+      nwr["amenity"~"marketplace|bus_station|fuel"](around:${radius},${lat},${lng});
+      nwr["shop"~"mall|supermarket|department_store|convenience"](around:${radius},${lat},${lng});
       nwr["railway"="station"](around:${radius},${lat},${lng});
-      nwr["leisure"="park"](around:${radius},${lat},${lng});
+      nwr["leisure"~"park|stadium|sports_centre"](around:${radius},${lat},${lng});
       ${competitorFilter}
     );
-    out center 120;
+    out center 150;
   `;
 }
 
@@ -74,7 +164,6 @@ function classifyElement(
   const leisure = tags.leisure || "";
   const nameLower = (tags.name || "").toLowerCase();
 
-  // Check competitor match first
   const keywords = CATEGORY_MAP[categoryId].competitorKeywords;
   const keywordMatch = keywords.some((kw) => nameLower.includes(kw));
 
@@ -83,7 +172,7 @@ function classifyElement(
     (categoryId === "fotokopi" && (["copyshop", "stationery"].includes(shop) || keywordMatch)) ||
     (categoryId === "kuliner" && (["restaurant", "fast_food", "food_court"].includes(amenity) || keywordMatch)) ||
     (categoryId === "laundry" && (["laundry", "dry_cleaning"].includes(shop) || keywordMatch)) ||
-    (categoryId === "barbershop" && (shop === "hairdresser" || keywordMatch))
+    (categoryId === "barbershop" && (["hairdresser", "barber"].includes(shop) || keywordMatch))
   ) {
     return {
       category: "competitor",
@@ -107,6 +196,8 @@ function classifyElement(
       "bank",
       "hospital",
       "clinic",
+      "doctors",
+      "pharmacy",
       "townhall",
       "post_office",
       "police",
@@ -116,23 +207,25 @@ function classifyElement(
   ) {
     let sub = "Perkantoran";
     if (amenity === "bank") sub = "Bank";
-    else if (amenity === "hospital" || amenity === "clinic") sub = "Kesehatan";
+    else if (amenity === "hospital" || amenity === "clinic" || amenity === "doctors") sub = "Kesehatan";
+    else if (amenity === "pharmacy") sub = "Apotek";
     else if (["townhall", "police", "courthouse", "public_building"].includes(amenity))
       sub = "Layanan Publik";
     return { category: "office_public", subcategory: sub };
   }
 
   if (
-    ["marketplace", "bus_station"].includes(amenity) ||
-    ["mall", "supermarket", "department_store"].includes(shop) ||
+    ["marketplace", "bus_station", "fuel"].includes(amenity) ||
+    ["mall", "supermarket", "department_store", "convenience"].includes(shop) ||
     railway === "station" ||
-    leisure === "park"
+    ["park", "stadium", "sports_centre"].includes(leisure)
   ) {
     let sub = "Pusat Keramaian";
     if (amenity === "marketplace") sub = "Pasar";
     else if (railway === "station" || amenity === "bus_station") sub = "Transportasi";
-    else if (["mall", "supermarket", "department_store"].includes(shop)) sub = "Pusat Belanja";
-    else if (leisure === "park") sub = "Ruang Publik";
+    else if (["mall", "supermarket", "department_store", "convenience"].includes(shop))
+      sub = "Pusat Belanja";
+    else if (["park", "stadium", "sports_centre"].includes(leisure)) sub = "Ruang Publik";
     return { category: "crowd_hub", subcategory: sub };
   }
 
@@ -150,13 +243,14 @@ export async function fetchOverpassPOIs(
   for (const endpoint of OVERPASS_ENDPOINTS) {
     try {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
+      const timeout = setTimeout(() => controller.abort(), 9000);
 
       const response = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
-          "User-Agent": "LokaCuan-WebGIS/1.0",
+          "User-Agent": "LokaCuan-WebGIS/1.0 (https://github.com/Anggasukhapratama/LokaCuan)",
+          Accept: "application/json",
         },
         body: `data=${encodeURIComponent(query)}`,
         signal: controller.signal,
@@ -165,7 +259,10 @@ export async function fetchOverpassPOIs(
       clearTimeout(timeout);
 
       if (!response.ok) continue;
-      const json = (await response.json()) as { elements?: OverpassElement[] };
+      const text = await response.text();
+      if (!text.trim().startsWith("{")) continue;
+
+      const json = JSON.parse(text) as { elements?: OverpassElement[] };
       const elements = json.elements || [];
 
       const results: POIItem[] = [];

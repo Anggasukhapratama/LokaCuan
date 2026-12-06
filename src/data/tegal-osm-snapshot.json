@@ -1,0 +1,806 @@
+{
+  "generatedAt": "2026-12-06T09:39:56.082Z",
+  "bbox": "-6.915,109.075,-6.835,109.175",
+  "stats": {
+    "total": 93,
+    "education": 20,
+    "office_public": 16,
+    "crowd_hub": 52,
+    "competitor": 5
+  },
+  "items": [
+    {
+      "id": "osm-snap-node-3677535480",
+      "name": "RS Kardinah",
+      "category": "office_public",
+      "subcategory": "Rumah Sakit",
+      "lat": -6.885034,
+      "lng": 109.135395
+    },
+    {
+      "id": "osm-snap-node-4126300393",
+      "name": "spbu muri",
+      "category": "crowd_hub",
+      "subcategory": "SPBU",
+      "lat": -6.861378,
+      "lng": 109.16483,
+      "address": "Jalan Raya Tegal - Pemalang"
+    },
+    {
+      "id": "osm-snap-node-4373301689",
+      "name": "RSIA Pala Raya",
+      "category": "office_public",
+      "subcategory": "Rumah Sakit",
+      "lat": -6.884161,
+      "lng": 109.151405,
+      "address": "Jalan Pala Raya"
+    },
+    {
+      "id": "osm-snap-node-5845059351",
+      "name": "Masjid Darrul Muttaqiem",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.901646,
+      "lng": 109.084034,
+      "address": "Jl. Sarapada Desa Sidakaton Kec. Dukuhturi"
+    },
+    {
+      "id": "osm-snap-node-5845090275",
+      "name": "Mushola Baiturrahim",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.900561,
+      "lng": 109.087756,
+      "address": "Gang Sidadadi Jl. Sarapada Desa Sidakaton Kec. Dukuhturi"
+    },
+    {
+      "id": "osm-snap-node-5845090276",
+      "name": "Mushola Darussalam",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.901455,
+      "lng": 109.086404,
+      "address": "Jl. Sarapada Desa Sidakaton Kec. Dukuhturi"
+    },
+    {
+      "id": "osm-snap-node-5845090277",
+      "name": "Mushola Miftahul Janah",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.902447,
+      "lng": 109.085069,
+      "address": "Jl. Sarapada Desa Sidakaton Kec. Dukuhturi"
+    },
+    {
+      "id": "osm-snap-node-5845090278",
+      "name": "Masjid As Syafiiyah",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.897564,
+      "lng": 109.086458,
+      "address": "Jl. Kauman Desa Sidakaton Kec. Dukuhturi"
+    },
+    {
+      "id": "osm-snap-node-5845090597",
+      "name": "Masjid Nurul Iman Dapawi",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.895143,
+      "lng": 109.089635,
+      "address": "Jl. Sidapurna Utara"
+    },
+    {
+      "id": "osm-snap-node-5845090623",
+      "name": "Mushola Al-Ikhlas",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.893886,
+      "lng": 109.086306,
+      "address": "Jl. Mbah Bregas"
+    },
+    {
+      "id": "osm-snap-node-5845163109",
+      "name": "Mushola Al-Falah",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.893093,
+      "lng": 109.087664,
+      "address": "Jl. Sidapurna Utara"
+    },
+    {
+      "id": "osm-snap-node-9078469771",
+      "name": "Insitut Teknologi dan Bisnis Itessa",
+      "category": "education",
+      "subcategory": "Kampus",
+      "lat": -6.881895,
+      "lng": 109.119914
+    },
+    {
+      "id": "osm-snap-node-10189428611",
+      "name": "Masjid Nurul Haq",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.869346,
+      "lng": 109.161602
+    },
+    {
+      "id": "osm-snap-node-10189428612",
+      "name": "Musholla Baitul Izza",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.869346,
+      "lng": 109.159578
+    },
+    {
+      "id": "osm-snap-node-10248393474",
+      "name": "Kirana Satay Taichan & Yakitori",
+      "category": "competitor",
+      "subcategory": "Kuliner / Warung",
+      "lat": -6.864653,
+      "lng": 109.1455,
+      "address": "Jalan Perintis Kemerdekaan Gg. 23 No. 8 Panggung",
+      "competitorFor": [
+        "kuliner"
+      ]
+    },
+    {
+      "id": "osm-snap-node-10968060030",
+      "name": "Pasar Kejambon",
+      "category": "office_public",
+      "subcategory": "Perkantoran",
+      "lat": -6.885285,
+      "lng": 109.136199
+    },
+    {
+      "id": "osm-snap-node-12963743658",
+      "name": "Nona Ceis",
+      "category": "competitor",
+      "subcategory": "Kuliner / Warung",
+      "lat": -6.853741,
+      "lng": 109.146384,
+      "address": "Gang Masjid",
+      "competitorFor": [
+        "kuliner"
+      ]
+    },
+    {
+      "id": "osm-snap-node-13277278017",
+      "name": "Kelenteng Tek Hay Kiong",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.858514,
+      "lng": 109.137477
+    },
+    {
+      "id": "osm-snap-node-13605189774",
+      "name": "Mie Gacoan",
+      "category": "competitor",
+      "subcategory": "Kuliner / Warung",
+      "lat": -6.875026,
+      "lng": 109.127314,
+      "address": "Jalan Kapten Sudibyo",
+      "competitorFor": [
+        "kuliner"
+      ]
+    },
+    {
+      "id": "osm-snap-node-13605189777",
+      "name": "WIZZMIE KOTA TEGAL",
+      "category": "competitor",
+      "subcategory": "Kuliner / Warung",
+      "lat": -6.875763,
+      "lng": 109.127451,
+      "competitorFor": [
+        "kuliner"
+      ]
+    },
+    {
+      "id": "osm-snap-node-13605189778",
+      "name": "MASJID RSUI Harapan Anda",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.875461,
+      "lng": 109.128042
+    },
+    {
+      "id": "osm-snap-way-237686016",
+      "name": "SMA Negeri 1 Tegal",
+      "category": "education",
+      "subcategory": "SMA/SMK",
+      "lat": -6.872013,
+      "lng": 109.141481
+    },
+    {
+      "id": "osm-snap-way-237691731",
+      "name": "Masjid Agung Kota Tegal",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.867469,
+      "lng": 109.136854,
+      "address": "KH Wahid Hasyim"
+    },
+    {
+      "id": "osm-snap-way-257406419",
+      "name": "SMPN 2 Tegal",
+      "category": "education",
+      "subcategory": "SMP",
+      "lat": -6.8743,
+      "lng": 109.142058
+    },
+    {
+      "id": "osm-snap-way-257410532",
+      "name": "SMPN 1 Tegal",
+      "category": "education",
+      "subcategory": "SMP",
+      "lat": -6.869849,
+      "lng": 109.141271
+    },
+    {
+      "id": "osm-snap-way-259838192",
+      "name": "RSU Islam Harapan Anda",
+      "category": "office_public",
+      "subcategory": "Rumah Sakit",
+      "lat": -6.875858,
+      "lng": 109.128643
+    },
+    {
+      "id": "osm-snap-way-261114525",
+      "name": "BNI",
+      "category": "office_public",
+      "subcategory": "Bank",
+      "lat": -6.869086,
+      "lng": 109.129409
+    },
+    {
+      "id": "osm-snap-way-294472350",
+      "name": "SMP Muhammadiyah",
+      "category": "education",
+      "subcategory": "SMP",
+      "lat": -6.886587,
+      "lng": 109.159373
+    },
+    {
+      "id": "osm-snap-way-367727554",
+      "name": "Sekolah Pius",
+      "category": "education",
+      "subcategory": "Sekolah",
+      "lat": -6.865815,
+      "lng": 109.128768
+    },
+    {
+      "id": "osm-snap-way-368549994",
+      "name": "Masjid As Sholichin",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.860015,
+      "lng": 109.14722
+    },
+    {
+      "id": "osm-snap-way-368550033",
+      "name": "Musholla Ittihadul Muttaqin",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.863387,
+      "lng": 109.145144
+    },
+    {
+      "id": "osm-snap-way-380698812",
+      "name": "PGSD UPP4 UNNES Tegal",
+      "category": "education",
+      "subcategory": "Kampus",
+      "lat": -6.871313,
+      "lng": 109.12068
+    },
+    {
+      "id": "osm-snap-way-431337007",
+      "name": "Terminal Tegal",
+      "category": "crowd_hub",
+      "subcategory": "Transportasi",
+      "lat": -6.872899,
+      "lng": 109.107541
+    },
+    {
+      "id": "osm-snap-way-783785400",
+      "name": "RS Mitra Keluarga Tegal",
+      "category": "office_public",
+      "subcategory": "Rumah Sakit",
+      "lat": -6.866705,
+      "lng": 109.121414
+    },
+    {
+      "id": "osm-snap-way-787351366",
+      "name": "RSUD Kardinah Tegal",
+      "category": "office_public",
+      "subcategory": "Rumah Sakit",
+      "lat": -6.884809,
+      "lng": 109.134832,
+      "address": "Jl. KS. Tubun No.2, Kejambon, Kec. Tegal Timur, Kota Tegal, Jawa Tengah"
+    },
+    {
+      "id": "osm-snap-way-857007047",
+      "name": "Sekolah THHK Tegal",
+      "category": "education",
+      "subcategory": "Sekolah",
+      "lat": -6.858426,
+      "lng": 109.137111
+    },
+    {
+      "id": "osm-snap-way-857377517",
+      "name": "Masjid dan Ponpes Ibnu Sirin",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.860752,
+      "lng": 109.122045
+    },
+    {
+      "id": "osm-snap-way-863127230",
+      "name": "Masjid Dawuhan Utara",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.906418,
+      "lng": 109.159005
+    },
+    {
+      "id": "osm-snap-way-863178333",
+      "name": "Masjid Jami Darussalam",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.912309,
+      "lng": 109.158704
+    },
+    {
+      "id": "osm-snap-way-863299866",
+      "name": "Masjid Tukul Al Karomah Cangkring",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.91281,
+      "lng": 109.156538
+    },
+    {
+      "id": "osm-snap-way-865113101",
+      "name": "Masjid Jami Nurul Muminin Dawuhan Tengah",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.909604,
+      "lng": 109.160063
+    },
+    {
+      "id": "osm-snap-way-865439837",
+      "name": "Pasar Prapatan Dawuhan",
+      "category": "crowd_hub",
+      "subcategory": "Pasar",
+      "lat": -6.912479,
+      "lng": 109.159223
+    },
+    {
+      "id": "osm-snap-way-865439848",
+      "name": "Musholla Baitis Salam",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.911929,
+      "lng": 109.159823
+    },
+    {
+      "id": "osm-snap-way-951810699",
+      "name": "masjid Al-Hikmah",
+      "category": "crowd_hub",
+      "subcategory": "Tempat Ibadah",
+      "lat": -6.868983,
+      "lng": 109.132064
+    },
+    {
+      "id": "osm-snap-way-963058851",
+      "name": "UPTD Puskesmas Kaladawa",
+      "category": "office_public",
+      "subcategory": "Klinik / Puskesmas",
+      "lat": -6.900325,
+      "lng": 109.147283
+    },
+    {
+      "id": "osm-snap-way-1504912755",
+      "name": "Universitas Pancasakti Tegal",
+      "category": "education",
+      "subcategory": "Kampus",
+      "lat": -6.851846,
+      "lng": 109.148873
+    },
+    {
+      "id": "osm-snap-node-3677576826",
+      "name": "Kamir Sahara",
+      "category": "crowd_hub",
+      "subcategory": "Pertokoan / UMKM",
+      "lat": -6.885643,
+      "lng": 109.136736
+    },
+    {
+      "id": "osm-snap-node-3677576827",
+      "name": "Tahu Umi",
+      "category": "crowd_hub",
+      "subcategory": "Pertokoan / UMKM",
+      "lat": -6.8855,
+      "lng": 109.137021
+    },
+    {
+      "id": "osm-snap-node-6703491052",
+      "name": "INFORMA TEGAL",
+      "category": "crowd_hub",
+      "subcategory": "Mall / Pusat Belanja",
+      "lat": -6.870003,
+      "lng": 109.128985
+    },
+    {
+      "id": "osm-snap-node-12229142895",
+      "name": "Kantor Maxim Indonesia - Tegal",
+      "category": "office_public",
+      "subcategory": "Perkantoran",
+      "lat": -6.869136,
+      "lng": 109.146683,
+      "address": "Jalan Hanoman"
+    },
+    {
+      "id": "osm-snap-node-13277278018",
+      "name": "Yayasan Tri Dharma Tegal",
+      "category": "office_public",
+      "subcategory": "Perkantoran",
+      "lat": -6.858507,
+      "lng": 109.137345
+    },
+    {
+      "id": "osm-snap-node-13605189775",
+      "name": "SUPERINDO",
+      "category": "crowd_hub",
+      "subcategory": "Minimarket / Swalayan",
+      "lat": -6.872736,
+      "lng": 109.127402,
+      "address": "Kapten Sudibyo"
+    },
+    {
+      "id": "osm-snap-node-13605189776",
+      "name": "Ceria Baby Shop",
+      "category": "crowd_hub",
+      "subcategory": "Minimarket / Swalayan",
+      "lat": -6.874752,
+      "lng": 109.127329
+    },
+    {
+      "id": "osm-snap-node-14455743925",
+      "name": "PS Poltry",
+      "category": "crowd_hub",
+      "subcategory": "Pertokoan / UMKM",
+      "lat": -6.866709,
+      "lng": 109.134596
+    },
+    {
+      "id": "osm-snap-node-14455743926",
+      "name": "Timedoor Academy",
+      "category": "office_public",
+      "subcategory": "Perkantoran",
+      "lat": -6.8667,
+      "lng": 109.134536
+    },
+    {
+      "id": "osm-snap-way-359492036",
+      "name": "Langgeng",
+      "category": "crowd_hub",
+      "subcategory": "Pertokoan / UMKM",
+      "lat": -6.87599,
+      "lng": 109.12747,
+      "address": "Jalan Kapten Sudibyo"
+    },
+    {
+      "id": "osm-snap-way-359553740",
+      "name": "Johan",
+      "category": "crowd_hub",
+      "subcategory": "Pertokoan / UMKM",
+      "lat": -6.864338,
+      "lng": 109.136969,
+      "address": "Jalan Ahmad Yani"
+    },
+    {
+      "id": "osm-snap-way-367727553",
+      "name": "Caroline Cake",
+      "category": "competitor",
+      "subcategory": "Kuliner / Warung",
+      "lat": -6.868392,
+      "lng": 109.138864,
+      "competitorFor": [
+        "kuliner"
+      ]
+    },
+    {
+      "id": "osm-snap-way-627676316",
+      "name": "Kantor Desa Pacul",
+      "category": "office_public",
+      "subcategory": "Perkantoran",
+      "lat": -6.893802,
+      "lng": 109.15406
+    },
+    {
+      "id": "osm-snap-way-736246561",
+      "name": "GraPARI Tegal",
+      "category": "office_public",
+      "subcategory": "Perkantoran",
+      "lat": -6.864502,
+      "lng": 109.134166,
+      "address": "Jl. Gajah Mada, Mintaragen, Kec. Tegal Tim."
+    },
+    {
+      "id": "osm-snap-way-863314710",
+      "name": "Indomaret",
+      "category": "crowd_hub",
+      "subcategory": "Minimarket / Swalayan",
+      "lat": -6.900695,
+      "lng": 109.156838
+    },
+    {
+      "id": "osm-snap-way-1408706683",
+      "name": "TPQ MNU Fatkhus Sholih Dawuhan",
+      "category": "office_public",
+      "subcategory": "Perkantoran",
+      "lat": -6.911889,
+      "lng": 109.15973
+    },
+    {
+      "id": "osm-snap-node-1236835787",
+      "name": "Tegal",
+      "category": "crowd_hub",
+      "subcategory": "Transportasi",
+      "lat": -6.867313,
+      "lng": 109.14275
+    },
+    {
+      "id": "osm-snap-node-3716169939",
+      "name": "Sekolah Pius",
+      "category": "education",
+      "subcategory": "Sekolah",
+      "lat": -6.865519,
+      "lng": 109.129646,
+      "address": "Jalan Kapten Ismail"
+    },
+    {
+      "id": "osm-snap-node-10023119894",
+      "name": "Hotel Bahari Inn",
+      "category": "crowd_hub",
+      "subcategory": "Hotel",
+      "lat": -6.870701,
+      "lng": 109.117657,
+      "address": "Jalan Kolonel Sugiono"
+    },
+    {
+      "id": "osm-snap-way-237695583",
+      "name": "Stadion Slerok",
+      "category": "crowd_hub",
+      "subcategory": "Sarana Olahraga",
+      "lat": -6.874602,
+      "lng": 109.141094
+    },
+    {
+      "id": "osm-snap-way-257410529",
+      "name": "GOR Wisanggeni",
+      "category": "crowd_hub",
+      "subcategory": "Sarana Olahraga",
+      "lat": -6.878417,
+      "lng": 109.142312
+    },
+    {
+      "id": "osm-snap-way-372662224",
+      "name": "SDIT BIAS ASSALAM",
+      "category": "education",
+      "subcategory": "SD",
+      "lat": -6.875215,
+      "lng": 109.131984
+    },
+    {
+      "id": "osm-snap-way-380514847",
+      "name": "SMP Negeri 7 Kota Tegal",
+      "category": "education",
+      "subcategory": "SMP",
+      "lat": -6.874734,
+      "lng": 109.127721
+    },
+    {
+      "id": "osm-snap-way-557928870",
+      "name": "Taman Poci",
+      "category": "crowd_hub",
+      "subcategory": "Taman / Ruang Publik",
+      "lat": -6.865542,
+      "lng": 109.142032,
+      "address": "Jalan Kolonel Sudiarto"
+    },
+    {
+      "id": "osm-snap-way-736161434",
+      "name": "Universitas Pancasakti Tegal",
+      "category": "education",
+      "subcategory": "Kampus",
+      "lat": -6.851685,
+      "lng": 109.148854
+    },
+    {
+      "id": "osm-snap-way-758467872",
+      "name": "Balwas Park",
+      "category": "crowd_hub",
+      "subcategory": "Taman / Ruang Publik",
+      "lat": -6.855976,
+      "lng": 109.138276,
+      "address": "Jalan Yos Sudarso"
+    },
+    {
+      "id": "osm-snap-way-758468416",
+      "name": "Taman Monumen Bahari",
+      "category": "crowd_hub",
+      "subcategory": "Taman / Ruang Publik",
+      "lat": -6.849548,
+      "lng": 109.142146,
+      "address": "Jl.Sangir"
+    },
+    {
+      "id": "osm-snap-way-758468763",
+      "name": "PAI Park",
+      "category": "crowd_hub",
+      "subcategory": "Taman / Ruang Publik",
+      "lat": -6.848983,
+      "lng": 109.144315,
+      "address": "Pantai alam indah Area"
+    },
+    {
+      "id": "osm-snap-way-758469614",
+      "name": "Taman Alun-Alun Timur",
+      "category": "crowd_hub",
+      "subcategory": "Taman / Ruang Publik",
+      "lat": -6.86739,
+      "lng": 109.141823,
+      "address": "Jalan Perintis Kemerdekaan"
+    },
+    {
+      "id": "osm-snap-way-854325536",
+      "name": "Rita Park",
+      "category": "crowd_hub",
+      "subcategory": "Taman / Ruang Publik",
+      "lat": -6.871704,
+      "lng": 109.119197,
+      "address": "Jalan Kolonel Sugiono"
+    },
+    {
+      "id": "osm-snap-way-855658092",
+      "name": "Hotel Plaza",
+      "category": "crowd_hub",
+      "subcategory": "Hotel",
+      "lat": -6.869647,
+      "lng": 109.117629
+    },
+    {
+      "id": "osm-snap-way-855658093",
+      "name": "Hotel Plaza",
+      "category": "crowd_hub",
+      "subcategory": "Hotel",
+      "lat": -6.869396,
+      "lng": 109.117519
+    },
+    {
+      "id": "osm-snap-way-856924815",
+      "name": "Astra Daihatsu",
+      "category": "crowd_hub",
+      "subcategory": "Pusat Keramaian",
+      "lat": -6.868338,
+      "lng": 109.122559,
+      "address": "Jalan Kolonel Sugiono"
+    },
+    {
+      "id": "osm-snap-way-856950433",
+      "name": "PT PLN (Persero) UP3 Tegal",
+      "category": "office_public",
+      "subcategory": "Perkantoran",
+      "lat": -6.856825,
+      "lng": 109.138559,
+      "address": "Jalan Pemuda"
+    },
+    {
+      "id": "osm-snap-way-856986388",
+      "name": "Transmart",
+      "category": "crowd_hub",
+      "subcategory": "Pusat Keramaian",
+      "lat": -6.867651,
+      "lng": 109.123117,
+      "address": "Jalan Kolonel Sugiono"
+    },
+    {
+      "id": "osm-snap-way-857337773",
+      "name": "POLTEK HARBER (Gedung B)",
+      "category": "education",
+      "subcategory": "Sekolah",
+      "lat": -6.868734,
+      "lng": 109.107622
+    },
+    {
+      "id": "osm-snap-way-858233339",
+      "name": "Rita Supermall",
+      "category": "crowd_hub",
+      "subcategory": "Mall / Pusat Belanja",
+      "lat": -6.869798,
+      "lng": 109.119913,
+      "address": "Jalan Kolonel Sugiono"
+    },
+    {
+      "id": "osm-snap-way-864738841",
+      "name": "MI Bustanul Huda Dawuhan",
+      "category": "education",
+      "subcategory": "SD",
+      "lat": -6.908634,
+      "lng": 109.159641
+    },
+    {
+      "id": "osm-snap-way-864738844",
+      "name": "SD Negeri 1 Dawuhan",
+      "category": "education",
+      "subcategory": "SD",
+      "lat": -6.908446,
+      "lng": 109.159735
+    },
+    {
+      "id": "osm-snap-way-864738845",
+      "name": "SD Negeri 1 Dawuhan",
+      "category": "education",
+      "subcategory": "SD",
+      "lat": -6.908531,
+      "lng": 109.159348
+    },
+    {
+      "id": "osm-snap-way-914048998",
+      "name": "Gedung Birao",
+      "category": "office_public",
+      "subcategory": "Perkantoran",
+      "lat": -6.86671,
+      "lng": 109.141581
+    },
+    {
+      "id": "osm-snap-way-960717034",
+      "name": "SMP Negeri 3 Talang",
+      "category": "education",
+      "subcategory": "SMP",
+      "lat": -6.898914,
+      "lng": 109.148788
+    },
+    {
+      "id": "osm-snap-way-1094679900",
+      "name": "Politeknik Harapan Bersama",
+      "category": "education",
+      "subcategory": "Kampus",
+      "lat": -6.86842,
+      "lng": 109.107007,
+      "address": "JL. Mataram, Pasurungan Lor"
+    },
+    {
+      "id": "osm-snap-way-1113762842",
+      "name": "Lapangan Volli 1 Mejasem Timur",
+      "category": "crowd_hub",
+      "subcategory": "Pusat Keramaian",
+      "lat": -6.869803,
+      "lng": 109.162461
+    },
+    {
+      "id": "osm-snap-way-1124727684",
+      "name": "Museum Bahari Pantai Alam Indah",
+      "category": "crowd_hub",
+      "subcategory": "Pusat Keramaian",
+      "lat": -6.849496,
+      "lng": 109.142444,
+      "address": "Jalan Jawa"
+    },
+    {
+      "id": "osm-snap-way-1408706679",
+      "name": "TK Dharmarini Dawuhan",
+      "category": "education",
+      "subcategory": "TK/PAUD",
+      "lat": -6.908242,
+      "lng": 109.159871
+    },
+    {
+      "id": "osm-snap-way-1408706680",
+      "name": "Lapangan Sepak Bola Dawuhan (Tarmin)",
+      "category": "crowd_hub",
+      "subcategory": "Pusat Keramaian",
+      "lat": -6.910839,
+      "lng": 109.163563
+    }
+  ]
+}

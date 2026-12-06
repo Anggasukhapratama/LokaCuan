@@ -6,6 +6,8 @@ import { buildSpatialCacheKey, haversineDistance } from "@/lib/geo";
 import {
   fetchOverpassPOIs,
   getHybridLocalSeedPOIs,
+  getTegalOsmSnapshotPOIs,
+  isInsideTegalSnapshot,
   mergeAndDeduplicatePOIs,
 } from "@/lib/overpass";
 import { calculateSAW } from "@/lib/saw-engine";
@@ -72,21 +74,27 @@ export async function POST(req: NextRequest) {
     }
 
     const cacheKey = buildSpatialCacheKey(lat, lng, radius, categoryId);
-    let osmPois = getCached<POIItem[]>(cacheKey);
+    let osmPois: POIItem[] = [];
     let fromCache = true;
 
-    if (!osmPois) {
-      fromCache = false;
-      osmPois = await fetchOverpassPOIs(lat, lng, radius, categoryId);
-      setCached(cacheKey, osmPois);
+    if (isInsideTegalSnapshot(lat, lng)) {
+      // Instant zero-timeout Kota Tegal OSM Snapshot
+      osmPois = getTegalOsmSnapshotPOIs(lat, lng, radius, categoryId);
+      fromCache = true;
     } else {
-      // Recompute exact distances from the requested pin
-      osmPois = osmPois
-        .map((p) => ({
-          ...p,
-          distance: haversineDistance(lat, lng, p.lat, p.lng),
-        }))
-        .filter((p) => p.distance <= radius);
+      const cached = getCached<POIItem[]>(cacheKey);
+      if (cached) {
+        osmPois = cached
+          .map((p) => ({
+            ...p,
+            distance: haversineDistance(lat, lng, p.lat, p.lng),
+          }))
+          .filter((p) => p.distance <= radius);
+      } else {
+        fromCache = false;
+        osmPois = await fetchOverpassPOIs(lat, lng, radius, categoryId);
+        setCached(cacheKey, osmPois);
+      }
     }
 
     const seedPois = getHybridLocalSeedPOIs(lat, lng, radius, categoryId);
